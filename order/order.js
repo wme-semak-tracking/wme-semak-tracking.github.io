@@ -14,7 +14,7 @@ var ERR={oleh:['by','Sila pilih atau tulis nama leader / agent.'],nama:['nm','Si
 var KEY=String(location.hash||'').replace(/^#/,'').replace(/[^A-Za-z0-9]/g,'').slice(0,64),JENIS='loading';
 var F={via:'customer',by:'',name:'',phone:'',a1:'',pc:'',bd:'',qty:1},LEADERS=[],BIZ={name:'Warisan Maktok Empire',logo:'',wa:''},busy=false,err=null,step='isi',done=null;
 function rpc(fn,body){return fetch(C.supabaseUrl+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'apikey':C.supabaseKey,'Content-Type':'application/json'},body:JSON.stringify(body||{})}).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()})}
-var cust=function(){return JENIS==='customer'};
+var OLEH='',cust=function(){return JENIS==='customer'||JENIS==='orang'};
 function addr(){var ng=negeri(F.pc);return [String(F.a1).trim().replace(/[,\s]+$/,''),(F.pc+' '+String(F.bd).trim()).trim()+(ng?', '+ng:'')].filter(Boolean).join(', ')}
 function waBtn(){if(!BIZ.wa)return '';return '<a class="btn wa wide" href="https://wa.me/'+esc(BIZ.wa)+'?text='+encodeURIComponent('Assalamualaikum, saya nak order. Boleh tolong saya?')+'" target="_blank" rel="noopener noreferrer">💬 Susah nak isi? WhatsApp kami</a>'}
 function seg(v,l){return '<button type="button" class="sg'+(F.via===v?' on':'')+'" data-via="'+v+'" aria-pressed="'+(F.via===v)+'">'+l+'</button>'}
@@ -22,7 +22,7 @@ function field(id,k,label,hint,attrs){var bad=err&&err[0]===id;
  return '<div class="fl'+(bad?' bad':'')+'"><label for="'+id+'">'+label+'</label>'+(hint?'<span class="ht">'+hint+'</span>':'')+'<input id="'+id+'" data-k="'+k+'" value="'+esc(F[k])+'" '+attrs+'>'+(bad?'<span class="fe" role="alert">'+esc(err[1])+'</span>':'')+'</div>'}
 function render(){
  var lg=/^data:image\/(png|jpeg|webp);base64,/.test(BIZ.logo||'')?'<img src="'+BIZ.logo+'" alt="">':'';
- var h='<header class="top"><div class="in"><div class="brandrow">'+lg+'<div class="biz">'+esc(BIZ.name)+'</div></div><h1>Borang Order</h1><p>'+(step==='semak'&&!done?'Semak dulu maklumat di bawah.':'Isi 4 perkara sahaja. Senang dan cepat.')+'</p></div></header><div class="col ez">';
+ var h='<header class="top"><div class="in"><div class="brandrow">'+lg+'<div class="biz">'+esc(BIZ.name)+'</div></div><h1>Borang Order</h1>'+(OLEH&&!done&&JENIS==='orang'?'<p class="via">🤝 Order melalui <b>'+esc(OLEH)+'</b></p>':'')+'<p>'+(step==='semak'&&!done?'Semak dulu maklumat di bawah.':'Isi 4 perkara sahaja. Senang dan cepat.')+'</p></div></header><div class="col ez">';
  if(JENIS==='loading'){h+='<div class="card search empty"><b>Memuatkan borang…</b></div>'}
  else if(JENIS==='none'){h+='<div class="card search empty"><div class="big">🔒</div><b>Link borang dah tamat</b><span class="muted">Link ini tak sah atau dah tamat tempoh. Minta link baru daripada kami.</span>'+(BIZ.wa?'<div style="margin-top:14px">'+waBtn()+'</div>':'')+'<p class="muted" style="margin:12px 0 0">Nak semak order? <a href="../">Semak Tracking</a></p></div>'}
  else if(done){h+='<div class="card search empty ok"><div class="big">✅</div><b>Order diterima, terima kasih!</b><span class="muted">'+esc(done.name)+' · '+done.qty+' botol</span><p class="muted" style="margin:10px 0 0">Kami akan proses dan pos secepat mungkin. Semak status order di <a href="../">Semak Tracking</a> guna no telefon '+esc(nice(done.phone))+'.</p><button class="btn pri wide" type="button" data-act="again" style="margin-top:16px">Hantar order lain</button></div>'}
@@ -86,7 +86,7 @@ document.addEventListener('submit',function(e){e.preventDefault();
  err=null;step='semak';render();scrollTo(0,0)});
 render();
 if(!KEY){JENIS='none';render()}
-else rpc('borang_info',{p_key:KEY}).then(function(b){JENIS=b&&(b.jenis==='leader'||b.jenis==='customer')?b.jenis:'none';F.via=JENIS==='leader'?'leader':'customer';LEADERS=(b&&Array.isArray(b.leaders)?b.leaders:[]).map(String);render()}).catch(function(){JENIS='customer';err=['','Tak dapat sambung. Semak internet.'];render()});
+else rpc('borang_info',{p_key:KEY}).then(function(b){JENIS=b&&(b.jenis==='leader'||b.jenis==='customer'||b.jenis==='orang')?b.jenis:'none';OLEH=b&&b.oleh?String(b.oleh):'';F.via=JENIS==='leader'?'leader':'customer';LEADERS=(b&&Array.isArray(b.leaders)?b.leaders:[]).map(String);render()}).catch(function(){JENIS='customer';err=['','Tak dapat sambung. Semak internet.'];render()});
 rpc('semak_info').then(function(b){if(b&&typeof b==='object'){BIZ.name=b.name||BIZ.name;BIZ.logo=b.logo||'';BIZ.wa=/^\d{9,15}$/.test(b.wa||'')?b.wa:'';render()}}).catch(function(){});
 })();
 addEventListener('hashchange',function(){location.reload()});
