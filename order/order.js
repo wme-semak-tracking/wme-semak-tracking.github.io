@@ -16,13 +16,13 @@ var F={via:'customer',by:'',name:'',phone:'',a1:'',pc:'',bd:'',qty:1},LEADERS=[]
 function rpc(fn,body){return fetch(C.supabaseUrl+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'apikey':C.supabaseKey,'Content-Type':'application/json'},body:JSON.stringify(body||{})}).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()})}
 var OLEH='',cust=function(){return JENIS==='customer'||JENIS==='orang'};
 function addr(){var ng=negeri(F.pc);return [String(F.a1).trim().replace(/[,\s]+$/,''),(F.pc+' '+String(F.bd).trim()).trim()+(ng?', '+ng:'')].filter(Boolean).join(', ')}
-function waBtn(){if(!BIZ.wa)return '';return '<a class="btn wa wide" href="https://wa.me/'+esc(BIZ.wa)+'?text='+encodeURIComponent('Assalamualaikum, saya nak order. Boleh tolong saya?')+'" target="_blank" rel="noopener noreferrer">💬 Susah nak isi? WhatsApp kami</a>'}
+function waBtn(){if(!BIZ.wa)return '';return '<a class="btn wa wide" href="https://wa.me/'+esc(BIZ.wa)+'?text='+encodeURIComponent('Assalamualaikum, saya nak order. Boleh tolong saya?')+'" target="_blank" rel="noopener noreferrer">💬 Hubungi kami di WhatsApp</a>'}
 function seg(v,l){return '<button type="button" class="sg'+(F.via===v?' on':'')+'" data-via="'+v+'" aria-pressed="'+(F.via===v)+'">'+l+'</button>'}
 function field(id,k,label,hint,attrs){var bad=err&&err[0]===id;
  return '<div class="fl'+(bad?' bad':'')+'"><label for="'+id+'">'+label+'</label>'+(hint?'<span class="ht">'+hint+'</span>':'')+'<input id="'+id+'" data-k="'+k+'" value="'+esc(F[k])+'" '+attrs+'>'+(bad?'<span class="fe" role="alert">'+esc(err[1])+'</span>':'')+'</div>'}
 function render(){
  var lg=/^data:image\/(png|jpeg|webp);base64,/.test(BIZ.logo||'')?'<img src="'+BIZ.logo+'" alt="">':'';
- var h='<header class="top"><div class="in"><div class="brandrow">'+lg+'<div class="biz">'+esc(BIZ.name)+'</div></div><h1>Borang Order</h1>'+(OLEH&&!done&&JENIS==='orang'?'<p class="via">🤝 Order melalui <b>'+esc(OLEH)+'</b></p>':'')+'<p>'+(step==='semak'&&!done?'Semak dulu maklumat di bawah.':'Isi 4 perkara sahaja. Senang dan cepat.')+'</p></div></header><div class="col ez">';
+ var h='<header class="top"><div class="in"><div class="brandrow">'+lg+'<div class="biz">'+esc(BIZ.name)+'</div></div><h1>Borang Tempahan Pelanggan</h1>'+(OLEH&&!done&&JENIS==='orang'?'<p class="via">Tempahan melalui: <b>'+esc(OLEH)+'</b></p>':'')+'<p>'+(step==='semak'&&!done?'Sila semak maklumat di bawah sebelum dihantar.':'Terima kasih atas kepercayaan tuan dan puan terhadap produk kami. Sila lengkapkan maklumat di bawah bagi memudahkan urusan tempahan dan penghantaran.')+'</p></div></header><div class="col ez">';
  if(JENIS==='loading'){h+='<div class="card search empty"><b>Memuatkan borang…</b></div>'}
  else if(JENIS==='none'){h+='<div class="card search empty"><div class="big">🔒</div><b>Link borang dah tamat</b><span class="muted">Link ini tak sah atau dah tamat tempoh. Minta link baru daripada kami.</span>'+(BIZ.wa?'<div style="margin-top:14px">'+waBtn()+'</div>':'')+'<p class="muted" style="margin:12px 0 0">Nak semak order? <a href="../">Semak Tracking</a></p></div>'}
  else if(done){h+='<div class="card search empty ok"><div class="big">✅</div><b>Order diterima, terima kasih!</b><span class="muted">'+esc(done.name)+' · '+done.qty+' botol</span><p class="muted" style="margin:10px 0 0">Kami akan proses dan pos secepat mungkin. Semak status order di <a href="../">Semak Tracking</a> guna no telefon '+esc(nice(done.phone))+'.</p><button class="btn pri wide" type="button" data-act="again" style="margin-top:16px">Hantar order lain</button></div>'}
@@ -36,22 +36,21 @@ function render(){
    '<button class="btn wide" type="button" data-act="edit" '+(busy?'disabled':'')+'>✏️ Ubah</button></div>'}
  else{
   var who=cust()?'anda':'penerima';
-  h+='<div class="card safe" role="note"><b>🔒 Borang rasmi Warisan Maktok Empire</b><p>Borang ini <u>hanya</u> untuk isi nama, no telefon dan alamat penghantaran.</p><p>Kami <b>TIDAK</b> akan minta bayaran, nombor akaun bank, nombor kad atau kod OTP di sini.</p><p>Jika ada sesiapa minta maklumat itu, jangan beri. Itu penipuan.</p></div>';
+  h+='<div class="card safe" role="note"><b>🔒 Makluman Penting</b><p>Ini merupakan borang tempahan rasmi Warisan Maktok Empire.</p><p>Maklumat tuan dan puan hanya digunakan untuk tujuan pengurusan tempahan dan penghantaran produk.</p><p>Tiada bayaran diperlukan semasa mengisi borang ini. Kami juga tidak meminta maklumat perbankan, nombor kad bank atau kod OTP melalui borang ini.</p></div>';
   h+='<form class="card search bf" id="f" novalidate>';
   if(JENIS==='leader'){h+='<div class="fl"><span class="lb">Saya ni</span><div class="sgs two">'+seg('leader','Leader')+seg('agent','Agent')+'</div></div>';
    var bb=err&&err[0]==='by';
    if(F.via==='leader')h+='<div class="fl'+(bb?' bad':'')+'"><label for="by">Nama leader</label><select id="by" data-k="by"><option value="">Pilih nama…</option>'+LEADERS.map(function(n){return '<option'+(F.by===n?' selected':'')+'>'+esc(n)+'</option>'}).join('')+'</select>'+(bb?'<span class="fe" role="alert">'+esc(err[1])+'</span>':'')+'</div>';
    else h+=field('by','by','Nama agent','','autocomplete="off" maxlength="60"');}
-  h+=field('nm','name','<span class="no">1</span>Nama '+who,'','autocomplete="name" maxlength="80"');
-  h+=field('ph','phone','<span class="no">2</span>No telefon '+who,'Contoh: 012-345 6789','inputmode="tel" autocomplete="tel" maxlength="20"');
-  h+=field('a1','a1','<span class="no">3</span>Alamat rumah '+who,'No rumah, nama jalan & taman. Contoh: No 12, Jalan Melati 3, Taman Mawar','autocomplete="address-line1" maxlength="200"');
+  h+=field('nm','name','<span class="no">1</span>Nama Penerima','Sila masukkan nama penerima produk.','autocomplete="name" maxlength="80"');
+  h+=field('ph','phone','<span class="no">2</span>Nombor Telefon','Sila masukkan nombor telefon yang boleh dihubungi.<br>Contoh: 012-345 6789','inputmode="tel" autocomplete="tel" maxlength="20"');
+  h+=field('a1','a1','<span class="no">3</span>Alamat Penghantaran','Sila masukkan alamat yang lengkap bagi memastikan produk selamat sampai ke destinasi.<br>Contoh: No 12, Jalan Melati 3, Taman Mawar','autocomplete="address-line1" maxlength="200"');
   h+='<div class="g2">'+field('pc','pc','Poskod','','inputmode="numeric" autocomplete="postal-code" maxlength="5"')+field('bd','bd','Bandar','','autocomplete="address-level2" maxlength="60"')+'</div>';
   h+='<div class="ng" id="ng">'+ngTxt()+'</div>';
   h+='<div class="fl'+(err&&err[0]==='q'?' bad':'')+'"><label for="q"><span class="no">4</span>Berapa botol?</label><div class="qs"><button type="button" class="btn" data-q="-1" aria-label="Kurang satu botol">−</button><input id="q" data-k="qty" inputmode="numeric" value="'+esc(F.qty)+'" aria-label="Jumlah botol"><button type="button" class="btn" data-q="1" aria-label="Tambah satu botol">+</button></div>'+(err&&err[0]==='q'?'<span class="fe" role="alert">'+esc(err[1])+'</span>':'')+'</div>';
   h+='<input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">';
   h+='<button class="btn pri wide go" type="submit">Seterusnya →</button></form>';
-  h+=waBtn();
-  h+='<p class="foot">Maklumat anda hanya digunakan untuk penghantaran.</p>';}
+  h+='<div class="card help"><p>Sekiranya tuan atau puan mengalami kesukaran untuk mengisi borang ini, sila hubungi wakil jualan kami. Kami sedia membantu.</p>'+waBtn()+'<p class="ty">Terima kasih kerana memilih Warisan Maktok Empire.</p></div>';}
  $('#app').innerHTML=h+'</div>';
  if(err&&err[0]&&step==='isi'){var el=document.getElementById(err[0]);if(el){el.focus();el.scrollIntoView({block:'center'})}}
 }

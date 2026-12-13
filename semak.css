@@ -102,3 +102,7 @@ a.btn.wa.wide{display:block}
 .card.safe p{margin:0;font-size:1.02rem;line-height:1.5}
 .card.safe+.bf{box-shadow:none}
 @media (prefers-color-scheme: dark){.card.safe{background:#14301f;border-color:#2f6b47;color:#dff3e6}}
+.card.help{display:flex;flex-direction:column;gap:12px;text-align:center}
+.card.help p{margin:0;font-size:1.02rem;line-height:1.55}
+.card.help .ty{font-weight:700;color:var(--accent)}
+.top .in>p:last-child{line-height:1.5}
