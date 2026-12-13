@@ -36,6 +36,7 @@ function render(){
    '<button class="btn wide" type="button" data-act="edit" '+(busy?'disabled':'')+'>✏️ Ubah</button></div>'}
  else{
   var who=cust()?'anda':'penerima';
+  h+='<div class="card safe" role="note"><b>🔒 Borang rasmi Warisan Maktok Empire</b><p>Borang ini <u>hanya</u> untuk isi nama, no telefon dan alamat penghantaran.</p><p>Kami <b>TIDAK</b> akan minta bayaran, nombor akaun bank, nombor kad atau kod OTP di sini.</p><p>Jika ada sesiapa minta maklumat itu, jangan beri. Itu penipuan.</p></div>';
   h+='<form class="card search bf" id="f" novalidate>';
   if(JENIS==='leader'){h+='<div class="fl"><span class="lb">Saya ni</span><div class="sgs two">'+seg('leader','Leader')+seg('agent','Agent')+'</div></div>';
    var bb=err&&err[0]==='by';

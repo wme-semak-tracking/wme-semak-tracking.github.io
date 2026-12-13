@@ -97,3 +97,8 @@ a.btn.wa.wide{display:block}
 .sm-ck .warn{margin:0;background:var(--gold-soft);color:var(--gold);border-radius:10px;padding:10px 12px;font-weight:600}
 @media (prefers-color-scheme: dark){.ez .fl.bad input,.ez .fl.bad select{background:#2a1416}.ez .fe{color:#ff8a80}}
 .top p.via{display:inline-block;background:rgba(255,255,255,.14);border-radius:999px;padding:4px 12px;margin:0 0 8px;font-size:.95rem;opacity:1}
+.card.safe{background:#EAF5EE;border:2px solid #9BCDAE;color:#123B24;box-shadow:0 12px 32px rgba(40,15,20,.16);display:flex;flex-direction:column;gap:6px}
+.card.safe b:first-child{font-size:1.1rem}
+.card.safe p{margin:0;font-size:1.02rem;line-height:1.5}
+.card.safe+.bf{box-shadow:none}
+@media (prefers-color-scheme: dark){.card.safe{background:#14301f;border-color:#2f6b47;color:#dff3e6}}
