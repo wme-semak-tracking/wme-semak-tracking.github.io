@@ -69,3 +69,30 @@ a.btn{text-decoration:none;display:inline-block}
 .empty .big{font-size:2.4rem;line-height:1;margin-bottom:8px}
 .empty a{color:var(--accent);font-weight:700}
 .sgs.two{grid-template-columns:repeat(2,1fr)}
+
+/* easy mode for older customers: bigger text, darker labels, roomy fields */
+.ez .bf{gap:18px}
+.ez .bf label,.ez .lb{font-size:1.05rem;color:var(--ink);font-weight:700;display:flex;align-items:center;gap:8px}
+.ez .ht{font-size:.92rem;color:var(--muted);margin-top:-2px}
+.ez .bf input,.ez .bf select{font-size:1.15rem;padding:14px;min-height:54px;border-width:2px}
+.ez .no{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:.95rem;flex:none}
+.ez .g2{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}
+.ez .ng{font-size:1rem;margin-top:-8px;min-height:1.4em}
+.ez .fl.bad input,.ez .fl.bad select{border-color:#c62828;background:#fff5f5}
+.ez .fe{color:#c62828;font-weight:700;font-size:.98rem}
+.ez .qs{grid-template-columns:64px 1fr 64px}
+.ez .qs .btn{font-size:1.6rem;min-height:58px}
+.ez .qs input{font-size:1.5rem}
+.ez .btn.go{font-size:1.15rem;padding:16px;min-height:58px}
+.ez .sg{font-size:1.05rem;padding:12px 6px}
+.ez .empty b{font-size:1.3rem}.ez .empty .muted,.ez .empty p{font-size:1rem}
+.btn.wa{background:#1F8F55;border-color:#1F8F55;color:#fff;text-align:center;font-size:1.05rem}
+a.btn.wa.wide{display:block}
+.sm-ck{display:flex;flex-direction:column;gap:12px}
+.sm-ck h2{font-family:var(--f-display);font-size:1.4rem;margin:0}
+.sm-ck dl{margin:0;display:grid;gap:4px 0}
+.sm-ck dt{font-size:.92rem;color:var(--muted);font-weight:700;margin-top:8px}
+.sm-ck dd{margin:0;font-size:1.15rem;overflow-wrap:anywhere}
+.sm-ck .qbig{font-size:1.6rem;color:var(--accent)}
+.sm-ck .warn{margin:0;background:var(--gold-soft);color:var(--gold);border-radius:10px;padding:10px 12px;font-weight:600}
+@media (prefers-color-scheme: dark){.ez .fl.bad input,.ez .fl.bad select{background:#2a1416}.ez .fe{color:#ff8a80}}
