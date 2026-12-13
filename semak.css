@@ -43,3 +43,9 @@ a.btn{text-decoration:none;display:inline-block}
 .empty{text-align:center;padding:26px 10px}
 .empty b{font-family:var(--f-display);font-size:1.1rem;display:block;margin-bottom:4px}
 .foot{text-align:center;font-size:.8rem;color:var(--muted)}
+
+.doa h2{font-family:var(--f-display);font-size:1.25rem;margin:10px 0 10px;text-align:center}
+.prow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.prow::-webkit-scrollbar{display:none}
+.prow img{flex:0 0 100%;width:100%;height:auto;border-radius:14px;scroll-snap-align:center;box-shadow:0 10px 28px rgba(40,15,20,.18);display:block}
+.prow.multi img{flex-basis:88%}

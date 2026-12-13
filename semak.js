@@ -10,6 +10,8 @@ function norm(p){var d=String(p||'').replace(/\D/g,'');if(d.indexOf('60')===0)d=
 var STEPS=[['paid','Bayaran diterima'],['packing','Dibungkus'],['shipped','Dipos'],['delivered','Diterima']];
 var LABEL={pending:'Menunggu bayaran',paid:'Bayaran diterima',packing:'Sedang dibungkus',shipped:'Dalam penghantaran',delivered:'Telah diterima'};
 var LINKS={'J&T Express':'https://www.jtexpress.my/','SPX Express':'https://spx.com.my/','Pos Laju':'https://www.pos.com.my/','Ninja Van':'https://www.ninjavan.co/en-my','DHL eCommerce':'https://www.dhl.com/my-en/home.html','City-Link':'https://www.citylinkexpress.com/','Flash Express':'https://www.flashexpress.my/'};
+/* Doa posters shown under the lookup. Add a file to posters/ and a line here; more than one becomes a swipe row. */
+var POSTERS=[{src:'posters/doa-1.jpg',alt:'Doa Memulihkan Urat Saraf, Surah At-Talaq ayat 9 hingga 10'}];
 var BIZ={name:'Warisan Maktok Empire',wa:'',logo:''},result=null,busy=false,err='';
 function rpc(fn,body){return fetch(C.supabaseUrl+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'apikey':C.supabaseKey,'Content-Type':'application/json'},body:JSON.stringify(body||{})}).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()})}
 function card(o){
@@ -30,6 +32,7 @@ function render(){
   if(result.list.length)h+=result.list.map(card).join('');
   else h+='<div class="card empty"><b>Tiada order dijumpai</b><span class="small muted">Pastikan no telefon sama seperti semasa order.'+(BIZ.wa?' Hubungi kami di WhatsApp <span class="mono">+'+esc(BIZ.wa)+'</span>.':'')+'</span></div>';
  }
+ if(POSTERS.length)h+='<section class="doa" aria-label="Doa untuk anda"><h2>Doa untuk anda 🤲</h2><div class="prow'+(POSTERS.length>1?' multi':'')+'">'+POSTERS.map(function(p){return '<img src="'+p.src+'" alt="'+esc(p.alt)+'" loading="lazy" width="1080" height="1350">'}).join('')+'</div>'+(POSTERS.length>1?'<p class="small muted" style="margin:6px 0 0;text-align:center">Swipe untuk doa seterusnya →</p>':'')+'</section>';
  h+='<p class="foot">Maklumat dikemas kini secara automatik.</p>';
  $('#app').innerHTML=h+'</div>';
 }
