@@ -96,7 +96,7 @@ function makeDb(){
   async reload(){for(const col of Object.keys(subs)){try{cache[col]=await loadAll(col);emit(col)}catch(e){console.error(e)}}}}}
 async function boot(){route();role='none';draw()}
 async function doLogin(){const e=($('#lgEmail')||{}).value||'',pw=($('#lgPass')||{}).value||'';LG.email=e.trim();
- if(!LG.email||!pw){LG.err='Isi email dan password.';paint();return}
+ if(!LG.email||!pw){LG.err='Taip apa-apa PIN di kotak Password dulu (contoh: 1234).';paint();return}
  LG.busy=true;LG.err='';paint();await new Promise(r=>setTimeout(r,700));
  seedDemo();user={email:LG.email};ME={name:'Admin',role:'owner'};role='owner';assets=true;LG.busy=false;location.hash='kerja';draw()}
 async function doLogout(){location.hash='';location.reload()}
@@ -155,10 +155,13 @@ function drawerHTML(){const mine=myViews().map(v=>v[0]),lab=Object.fromEntries(V
 function chrome(){const c=cfg(),st=staffView();
  document.body.classList.toggle('staff',st);
  const menu=!st&&role!=='none';if(!menu)document.body.classList.remove('mopen');
- $('#top').innerHTML=`${menu?`<button class="mbtn" data-act="menu" aria-label="Buka menu" aria-controls="tabs" aria-expanded="${document.body.classList.contains('mopen')}">${ic('<path d="M4 7h16M4 12h16M4 17h16"/>')}</button>`:''}<div class="brand"><img class="blogo" src="icons/icon-192.png" alt="Warisan Maktok Empire"><div><b>WARISAN MAKTOK EMPIRE</b><small>WME Operation Hub</small></div></div>
-  ${st?(asStaff?`<button class="back" data-act="unstaff" aria-label="Kembali ke skrin owner">Kembali</button>`:`<button class="back" data-act="logout">Log keluar</button>`):role==='none'?'':`<nav>${myViews().map(([k,l])=>`<button class="${view===k?'on':''}" data-go="${k}">${l}</button>`).join('')}</nav>`}
-  <span class="dot ${((role==='owner'||role==='order')&&loaded.orders)||(role==='staff'&&loaded.stok)?'ok':''}" title="${role==='local'?'Pratonton':'Sambungan'}"></span>`;
- $('#tabs').innerHTML=menu?drawerHTML():'';}
+ const T=$('#top');if(!T._parts){T.innerHTML=`<span id="t-pre" class="tslot"></span><div class="brand"><img class="blogo" src="icons/icon-192.png" alt="Warisan Maktok Empire"><div><b>WARISAN MAKTOK EMPIRE</b><small>WME Operation Hub <span class="demotag">DEMO</span></small></div></div><span id="t-post" class="tslot"></span>`;T._parts=true}
+ setHTML($('#t-pre'),`${menu?`<button class="mbtn" data-act="menu" aria-label="Buka menu" aria-controls="tabs">${ic('<path d="M4 7h16M4 12h16M4 17h16"/>')}</button>`:''}`);
+ setHTML($('#t-post'),`${st?(asStaff?`<button class="back" data-act="unstaff" aria-label="Kembali ke skrin owner">Kembali</button>`:`<button class="back" data-act="logout">Log keluar</button>`):role==='none'?'':`<nav>${myViews().map(([k,l])=>`<button class="${view===k?'on':''}" data-go="${k}">${l}</button>`).join('')}</nav>`}
+  <span class="dot ${((role==='owner'||role==='order')&&loaded.orders)||(role==='staff'&&loaded.stok)?'ok':''}" title="${role==='local'?'Pratonton':'Sambungan'}"></span>`);
+ setHTML($('#tabs'),menu?drawerHTML():'');const mb=$('.mbtn');if(mb)mb.setAttribute('aria-expanded',document.body.classList.contains('mopen'))}
+/* only touch the DOM when it changed: stops the logo reloading and flickering on every repaint */
+function setHTML(el,h){if(el._h!==h){el.innerHTML=h;el._h=h}}
 const setMenu=o=>{document.body.classList.toggle('mopen',o);const b=$('.mbtn');if(b)b.setAttribute('aria-expanded',o);if(o){const f=$('#tabs .on')||$('#tabs button');f&&f.focus()}else if(b&&document.activeElement&&$('#tabs').contains(document.activeElement))b.focus()};
 function paint(){chrome();const v=$('#view');
  if(role==='loading'){v.innerHTML=`<div class="empty"><b>Memuatkan…</b></div>`;return}
@@ -172,11 +175,12 @@ function paint(){chrome();const v=$('#view');
 
 function vNone(){if(NOPROF)return `<section class="card band login"><h1>Belum ada akses</h1><p class="muted" style="margin:0">Akaun ${esc(user&&user.email||'')} belum diberi akses. Minta owner tambah akaun ini.</p><button class="btn" data-act="logout">Log keluar</button></section>`;
  return `<section class="card band login"><h1>Log masuk</h1><p class="muted" style="margin:0">Log masuk untuk urus order, stok dan tracking.</p>
+  <div class="demohint">🧪 <b>Ini versi DEMO.</b> Tak perlu password sebenar. Taip <b>apa-apa PIN</b> (contoh: <b>1234</b>) di kotak Password, kemudian tekan <b>Log masuk</b>.</div>
   <label class="f">Email<input class="i" id="lgEmail" type="email" autocomplete="username" inputmode="email" value="${esc(LG.email||'admin@warisanmaktok.my')}"></label>
-  <label class="f">Password<input class="i" id="lgPass" type="password" autocomplete="current-password"></label>
+  <label class="f">Password<input class="i" id="lgPass" type="password" autocomplete="current-password" inputmode="numeric" placeholder="Taip apa-apa, contoh 1234"></label>
   ${LG.err?`<div class="hint warn">${esc(LG.err)}</div>`:''}
   <button class="btn pri wide" data-act="login" ${LG.busy?'disabled':''}>${LG.busy?'Sedang log masuk…':'Log masuk'}</button>
-  <p class="small muted" style="margin:0">Lupa password? Minta owner set semula.</p></section>`}
+  <p class="small muted" style="margin:0">Demo ni guna data contoh sahaja. Apa yang diubah akan hilang bila tutup page.</p></section>`}
 const localHint=()=>'';
 
 /* ================= HARI NI (owner) ================= */
