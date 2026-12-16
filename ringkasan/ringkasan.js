@@ -19,6 +19,11 @@ function fmt(ts){
   return p(d.getUTCDate()) + '/' + p(d.getUTCMonth() + 1) + '/' + d.getUTCFullYear() + ' ' + p(d.getUTCHours()) + ':' + p(d.getUTCMinutes());
 }
 
+function nice(p){
+  var d = String(p || '').replace(/\D/g, '');
+  return d.length >= 10 ? d.slice(0, 3) + '-' + d.slice(3, d.length - 4) + ' ' + d.slice(-4) : d;
+}
+
 function render(data){
   var list = Array.isArray(data.orders) ? data.orders : [];
   var botol = 0;
@@ -32,6 +37,7 @@ function render(data){
     var isNew = o.status === 'Order baru';
     return '<div class="card"><div class="row"><span class="name">' + esc(o.name || '-') + '</span>' +
       '<span class="badge ' + (isNew ? 'new' : 'ok') + '">' + esc(o.status) + '</span></div>' +
+      '<div class="phone">' + esc(nice(o.phone)) + '</div>' +
       '<div class="sub">' + esc(o.qty) + ' botol · ' + esc(fmt(o.ts)) + '</div></div>';
   }).join('') + '</div>';
 }
