@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src https://xjobylyoufnabaxeopsv.supabase.co; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Ringkasan order · WME</title>
+<link rel="stylesheet" href="ringkasan.css">
+</head>
+<body>
+<main class="wrap">
+  <h1 id="title">Ringkasan order</h1>
+  <p class="muted" id="sub">Memuatkan…</p>
+  <section class="metrics" id="metrics" hidden>
+    <div class="metric"><small>Jumlah order</small><b id="m-order">0</b></div>
+    <div class="metric"><small>Jumlah botol</small><b id="m-botol">0</b></div>
+  </section>
+  <section id="list"></section>
+  <p class="note">Hanya order yang anda hantar dipaparkan. Maklumat telefon dan alamat customer tidak ditunjukkan.</p>
+</main>
+<script src="../guard.js"></script>
+<script src="../config.js"></script>
+<script src="ringkasan.js"></script>
+</body>
+</html>
