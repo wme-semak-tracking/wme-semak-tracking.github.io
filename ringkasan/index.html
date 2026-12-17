@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <title>Ringkasan order · WME</title>
-<link rel="stylesheet" href="ringkasan.css?v=2">
+<link rel="stylesheet" href="ringkasan.css?v=3">
 </head>
 <body>
 <main class="wrap">
@@ -17,11 +17,12 @@
     <div class="metric"><small>Jumlah order</small><b id="m-order">0</b></div>
     <div class="metric"><small>Jumlah botol</small><b id="m-botol">0</b></div>
   </section>
+  <section class="unpaid" id="unpaid" hidden><small>Belum bayar HQ</small><b id="m-unpaid">0</b></section>
   <section id="list"></section>
-  <p class="note">Hanya order yang anda hantar dipaparkan. Alamat customer tidak ditunjukkan.</p>
+  <p class="note">Hanya order yang anda hantar dipaparkan. Alamat customer tidak ditunjukkan. Status bayaran dikemas kini oleh HQ.</p>
 </main>
 <script src="../guard.js"></script>
 <script src="../config.js"></script>
-<script src="ringkasan.js?v=2"></script>
+<script src="ringkasan.js?v=3"></script>
 </body>
 </html>

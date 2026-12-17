@@ -18,3 +18,8 @@ h1 { font-size: 18px; margin: 0; font-weight: 600; }
 .err { background: #fbe9e6; color: #8a2d1d; border-radius: 10px; padding: 12px; font-size: 14px; }
 .list { display: flex; flex-direction: column; gap: 10px; }
 .phone { font-size: 14px; color: #3a2a2a; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.unpaid { background: #f7e3b5; color: #5e3b00; border-radius: 10px; padding: 12px; }
+.unpaid[hidden] { display: none; }
+.unpaid small { display: block; font-size: 12px; }
+.unpaid b { font-size: 20px; font-weight: 600; }
+.pay { margin-top: 8px; }
